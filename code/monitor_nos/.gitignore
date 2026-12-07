@@ -1,0 +1,7 @@
+node_modules/
+monitor_nos.sqlite3
+monitor_nos.sqlite3-*
+__pycache__/
+ngrok-policy.yml
+
+.venv/

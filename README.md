@@ -1,29 +1,74 @@
-# Rede Meshtastic 
-## Projeto de Sistemas Ubíquos e Embarcados - UFSC
-## Estudante: Natalia Farias Bianchini
-## Professor: Jim Lau
+# Rede Meshtastic
 
-Este repositório reúne o relatório do projeto Sistema de Comunicação Mesh IoT de Longa Distância Utilizando Meshtastic e Dispositivos LoRa para Monitoramento, Rastreamento e Troca de Mensagens. 
-É documentado o funcionamento do Meshtastic, configuração das placas, troca de mensagens por LoRa, sensores, telemetria e comunicação por MQTT.
+> Projeto de Sistemas Ubíquos e Embarcados — UFSC<br>
+> **Estudante:** Natalia Farias Bianchini<br>
+> **Professor:** Jim Lau
 
+## Descrição
 
-## Como usar
+O projeto utiliza rádios LoRa com firmware Meshtastic para comunicação e monitoramento. A montagem reúne placas Heltec V3 e LilyGO T-Beam. Pelo celular ou computador, é possível enviar mensagens, consultar a posição dos nós e acompanhar as leituras de um sensor conectado ao T-Beam.
 
-1. [Primeiros passos com Meshtastic](docs/primeiros-passos.md)
-2. [Como gravar o firmware](docs/firmware.md)
-3. [Instalação e uso do Meshtastic CLI no Ubuntu](docs/cli.md)
-4. [Como usar o aplicativo no celular](docs/aplicativo.md)
-5. [Como usar o cliente web](docs/cliente-web.md)
-6. [Wi-Fi e MQTT](docs/mqtt.md)
+## Objetivos
 
-## Montagem e testes
+- Testar a troca de mensagens por rádio e o encaminhamento de pacotes entre redes por MQTT.
+- Integrar sensores à rede para transmitir leituras ambientais e alertas de gás.
+- Investigar o alcance da comunicação e a participação de nós intermediários.
 
-- [Hardware, antenas e sensores](docs/hardware.md)
-- [Módulo de telemetria e montagem com sensor](docs/telemetria.md)
-- [Experimentos e resultados](docs/experimentos/README.md)
-- [Módulo de teste de distância e limitações](docs/experimentos/alcance.md)
-- [Evidências: posição, mensagens e display do LilyGO](docs/experimentos/evidencias-dezembro.md)
-- [Monitor local de nós](docs/monitor.md)
-- [O que falta testar](docs/pendencias.md)
+## Arquitetura da rede
 
-Referência geral: [documentação do Meshtastic](https://meshtastic.org/docs/getting-started/).
+![T-Beam com sensores e duas Heltec conectadas por LoRa, com caminhos via Wi-Fi até o broker MQTT](docs/imagens/mesh_lora%20%282%29.png)
+
+As setas horizontais representam os enlaces LoRa entre as placas. Nesse caminho, os rádios podem trocar mensagens mesmo sem acesso à internet. As linhas azuis mostram o segundo caminho usado no projeto. Uma placa conectada ao Wi-Fi publica o pacote no broker MQTT, que o distribui aos nós inscritos no tópico.
+
+## Hardware e software
+
+| Componente | Uso no projeto |
+| --- | --- |
+| LilyGO T-Beam V1.1 | Conexão dos sensores e exibição das leituras no display. |
+| Heltec WiFi LoRa 32 V3 | Envio, recepção e testes com um nó intermediário. |
+| Sensor ambiental I²C e sensor de gás MQ-2 | Leitura de temperatura e pressão no barramento I²C e detecção de acionamento pela saída digital do MQ-2. |
+| Meshtastic | Firmware dos rádios, aplicativo Android, cliente web e CLI para configuração e troca de mensagens. |
+| Mosquitto e HiveMQ | Brokers utilizados nos testes de MQTT em rede local e pela internet. |
+
+Os modelos de antena e a identificação de cada nó estão no [inventário de hardware](docs/hardware.md). O [esquema de ligação do T-Beam](docs/sensores.md#esquema-de-ligação-do-t-beam) mostra o sensor e o display na protoboard.
+
+## Configuração das placas
+
+1. Separe duas [placas com antena](docs/hardware.md) e um cabo USB de dados.
+2. Conecte a antena antes de ligar cada placa. Depois, [grave o firmware Meshtastic](docs/firmware.md).
+3. Configure as duas placas com a mesma região, o mesmo preset LoRa e o mesmo canal. Use o [aplicativo Android](docs/aplicativo.md), o [cliente web](docs/cliente-web.md) ou a [CLI no Ubuntu](docs/cli.md).
+4. Com as placas próximas, [envie uma mensagem pelo canal](docs/primeiros-passos.md#enviar-a-primeira-mensagem). Confira se o texto apareceu na outra placa e envie uma resposta.
+
+Para reproduzir o teste com um broker, siga a [configuração de Wi-Fi e MQTT](docs/mqtt.md). O [monitor local de nós](docs/monitor.md) permite acompanhar os pacotes pelo computador.
+
+## Resultados dos testes
+
+| Experimento | Resultado observado |
+| --- | --- |
+| [Comunicação por MQTT](docs/experimentos/mqtt-e-aplicativo.md) | Duas Heltec trocaram mensagens nos dois sentidos com a transmissão LoRa desligada. |
+| [Telemetria no T-Beam](docs/sensores.md#resultados-dos-testes) | O display apresentou 27,0 °C e 1018 hPa. O modelo exato do sensor ambiental ainda precisa ser confirmado. |
+| [Alerta de gás com o MQ-2](docs/sensores.md#mq-2-no-lilygo-t-beam) | Cada acionamento gerou um pacote. Outros nós no mesmo canal receberam o texto do alerta. |
+| [Teste de alcance](docs/experimentos/alcance.md) | Uma mensagem manual chegou por LoRa. A distância máxima permanece em aberto. |
+
+O [índice dos experimentos](docs/experimentos/README.md) reúne os demais ensaios, incluindo o teste com três Heltec e as mensagens diretas. Os testes previstos estão em [pendências](docs/pendencias.md).
+
+## Estrutura do projeto
+
+```text
+README.md                  Apresentação do projeto e roteiro de configuração
+code/
+└── monitor_nos/           Painel Python, interface React e dependências
+docs/
+├── primeiros-passos.md    Configuração inicial e primeiro teste por rádio
+├── firmware.md            Gravação do firmware
+├── aplicativo.md          Tutorial para Android
+├── cliente-web.md         Tutorial para o navegador
+├── cli.md                 Comandos no Ubuntu
+├── hardware.md            Placas, antenas e identificação dos nós
+├── sensores.md            Ligação, telemetria e testes com sensores
+├── mqtt.md                Configuração das placas e do broker
+├── monitor.md             Uso do painel local
+├── experimentos/          Procedimentos, resultados e limitações dos testes
+├── imagens/               Diagramas, fotos e telas dos tutoriais
+└── pendencias.md          Testes a realizar
+```

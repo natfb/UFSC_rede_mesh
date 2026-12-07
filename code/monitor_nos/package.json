@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"build":"esbuild monitor_nos.jsx --bundle --minify --outfile=monitor_nos_app.js"},"devDependencies":{"esbuild":"*","react":"*","react-dom":"*"}}

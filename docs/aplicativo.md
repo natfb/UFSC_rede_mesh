@@ -1,72 +1,124 @@
 # Como usar o aplicativo no celular
 
-Os testes registrados foram feitos no Android; em uma das sessões foi usada a versão 2.8.3. Os nomes dos menus podem mudar entre versões.
+Este tutorial apresenta a conexão e o uso do Meshtastic no Android. Nos testes, foi utilizada a versão 2.8.3; os nomes dos menus podem variar entre versões.
 
-## Conectar à placa
+## 1. Instalar o aplicativo e preparar a placa
 
-1. Instale o aplicativo pelos links da [página oficial](https://meshtastic.org/docs/software/android/).
-2. Ligue a placa e ative o Bluetooth no celular.
-3. No aplicativo, abra a seleção de conexão e escolha o dispositivo.
-4. Se for solicitado um PIN, use o configurado na placa ou mostrado no display.
-5. Aguarde a conexão e confira o nome e o ID do nó.
+1. Instale o Meshtastic pelos links da [página oficial para Android](https://meshtastic.org/docs/software/android/).
+2. Com a placa desligada, conecte a antena. Só depois ligue a alimentação por USB ou bateria.
+3. Ative o Bluetooth do celular e mantenha a placa próxima durante a configuração.
+4. Abra o aplicativo e conceda as permissões solicitadas para localizar dispositivos próximos. Em versões antigas do Android, a busca por Bluetooth também pode exigir a localização ativada.
 
-No projeto, `nh01` e `n003` são placas diferentes. Confira o ID, principalmente se o nome tiver sido alterado. [Conexões no Android](https://meshtastic.org/docs/software/android/user/connections/).
+## 2. Conectar o celular à placa
 
-![Seleção de conexão por rede no aplicativo](imagens/Photos-1-001/Screenshot_20261204_144908_Meshtastic.jpg)
+1. Abra a área de conexão do aplicativo.
+2. Selecione **Bluetooth** e inicie a busca por dispositivos.
+3. Selecione a placa desejada na lista.
 
-*Tela de seleção de conexão por rede, com nh01 e nl01 entre os dispositivos recentes. A captura está sem dispositivo selecionado; não comprova conexão ativa.*
+   > **Print a adicionar — busca Bluetooth:** mostrar a lista de dispositivos com a placa que será selecionada.
 
+4. Quando o Android solicitar o pareamento, informe o PIN configurado na placa ou apresentado no display.
+5. Aguarde o carregamento das informações e confira o nome e o ID do nó conectado.
 
-## Configurar o rádio e os canais
-
-Abra as configurações LoRa, selecione a região e confira o preset usado pelos outros nós. Salve e espere a reconexão, caso a placa reinicie. [Configuração inicial](https://meshtastic.org/docs/getting-started/initial-config/).
-
-Na área de canais, importe a configuração compartilhada pelo grupo por QR code ou URL. Não publique um QR code que contenha a chave privada do canal.
-
-> **Print 2 — configurações LoRa**  
-> Espaço para região e preset.
-
-> **Print 3 — canais**  
-> Espaço para a lista de canais, sem mostrar chaves ou QR codes privados.
-
-## Enviar e receber mensagens
-
-Escolha a conversa do canal, escreva um texto novo e envie. Para mensagem direta, selecione o nó de destino. Observe o estado da mensagem e confira o recebimento no outro aparelho. Mensagens de canal usam a chave compartilhada; mensagens diretas podem depender das chaves públicas dos nós. [Mensagens e canais](https://meshtastic.org/docs/software/android/user/messages-and-channels/).
-
-![Conversa direta com nl01](imagens/Photos-1-001/Screenshot_20261202_132615_Meshtastic.jpg)
-
-*Conversa direta com nl01: a mensagem “da alice” aparece como entregue, enquanto outras tentativas têm estados diferentes. Esta captura é de mensagem direta, não de conversa de canal.*
+   > **Print a adicionar — conexão ativa:** mostrar o estado conectado, o nome e o ID da placa após o pareamento.
 
 
-![Detalhes de entrega e ACK](imagens/Photos-1-001/Screenshot_20261202_132607_Meshtastic.jpg)
+### Alternativa: conectar pela rede Wi-Fi
 
-*Detalhes de uma mensagem marcada como entregue: o aplicativo informa ACK retransmitido por n003.*
+Para essa conexão, a placa precisa estar com o Wi-Fi configurado e acessível na mesma rede do celular. A configuração de rede está descrita em [Wi-Fi e MQTT](mqtt.md).
+
+1. Na área de conexão, selecione **Rede**.
+
+   ![Seleção de conexão por rede no aplicativo](imagens/Photos-1-001/Screenshot_20261204_144908_Meshtastic.jpg)
+
+   *Seleção de conexão por rede, com nh01 e nl01 entre os dispositivos recentes.*
+
+2. Selecione a placa descoberta.
+
+## 3. Configurar o rádio
+
+1. Com a placa conectada, abra **Configurações** e acesse a configuração de **LoRa** do dispositivo.
+2. Defina a região como **BR_902**, utilizada nos testes.
+3. Selecione o mesmo preset nas placas que vão se comunicar. Nos experimentos, foi utilizado principalmente **VERY_LONG_SLOW**.
+4. Confira se a frequência ou o slot também coincide entre as placas.
+
+   > **Print a adicionar — configuração LoRa:** mostrar a região `BR_902`, o preset e a frequência ou o slot utilizados, antes de salvar.
+
+5. Salve as alterações. Se a placa reiniciar, aguarde a reconexão antes de continuar.
+6. Repita a configuração nas demais placas.
+
+## 4. Configurar o canal de mensagens
+
+1. Na placa que já possui o canal desejado, abra **Configurações → Canais** e use a opção de compartilhamento por QR code ou URL.
+2. No celular conectado à outra placa, abra o link compartilhado ou use a leitura do QR code do canal.
+3. Confira a configuração apresentada e confirme a importação.
+4. Verifique se o canal aparece na lista. O nome e a chave compartilhada devem coincidir nas placas participantes.
+
+   > **Print a adicionar — canal importado:** mostrar a lista de canais após a importação, com o nome do canal utilizado. Ocultar chaves, QR codes e URLs de compartilhamento.
+
+O QR code e a URL podem incluir a chave do canal; o compartilhamento deve ser feito apenas com os participantes da rede.
+
+## 5. Enviar uma mensagem no canal
+
+1. Conecte cada celular à sua respectiva placa e mantenha as placas próximas no primeiro teste.
+2. Abra a lista de conversas e selecione o canal configurado.
+3. Digite uma mensagem identificável, como `Teste LoRa 001`, e envie.
+4. No outro celular, abra o mesmo canal e confira se o texto apareceu.
+
+   > **Print a adicionar — mensagem recebida no canal:** mostrar a conversa no celular de destino com o texto `Teste LoRa 001` e a identificação do canal.
+
+5. Envie uma resposta para testar o sentido contrário.
+
+Para testar apenas a comunicação por LoRa, mantenha o MQTT desativado nas placas participantes.
+
+## 6. Enviar uma mensagem direta
+
+1. Abra a lista de nós e selecione o destinatário.
+2. Abra a opção de mensagem direta.
+3. Digite o texto e envie.
+
+   ![Conversa direta com nl01](imagens/Photos-1-001/Screenshot_20261202_132615_Meshtastic.jpg)
+
+   *Conversa direta com nl01 e indicação do estado das mensagens.*
+
+4. Consulte o estado da mensagem. Abra seus detalhes para verificar a confirmação de entrega, quando disponível.
+
+   ![Detalhes de entrega e ACK](imagens/Photos-1-001/Screenshot_20261202_132607_Meshtastic.jpg)
+
+   *Detalhes de uma mensagem entregue, com ACK retransmitido por n003.*
+
+5. Confira o texto no aparelho de destino. A confirmação de entrega não indica que a mensagem foi lida pela pessoa.
+
+Se aparecer `Channel/key mismatch`, consulte o [diagnóstico de chaves de mensagens diretas](experimentos/chaves.md).
+
+## 7. Compartilhar a localização do celular
+
+O Heltec V3 não possui GPS integrado. Para fornecer a posição do celular à mesh:
+
+1. Abra **Configurações → Aplicação**.
+2. Localize **Fornecer localização para mesh**.
+
+   ![Configuração Fornecer localização para mesh no Android](imagens/Screenshot_20261204_153230_Meshtastic.jpg)
+
+   *Opção de compartilhamento da localização do celular, mostrada desativada.*
+
+3. Ative a opção e conceda a permissão de localização no Android.
+4. Mantenha o aplicativo conectado à placa.
+5. Em outro nó, confira se a posição e o horário da atualização mudaram.
+
+O compartilhamento da posição do celular ainda não foi validado na montagem utilizada. Uma posição antiga na lista de nós não confirma uma atualização recente.
+
+## 8. Consultar posição e telemetria
+
+1. Abra a lista de nós e selecione o nó desejado.
+2. Consulte os dados disponíveis, como posição, altitude e métricas ambientais.
+
+   ![Posição e telemetria do nl01 na lista de nós](imagens/Photos-1-001/Screenshot_20261202_133326_Meshtastic.jpg)
+
+   *Dados do nl01, com distância de 1,8 km e altitude de 16 m MSL.*
+
+3. Confira a data ou o horário da última atualização antes de interpretar os valores. A distância apresentada não comprova, por si só, alcance direto por LoRa.
 
 
-## O que aconteceu nos nossos testes
 
-“Já ocorreu de a mensagem ser mostrada no display do Heltec mas não no meu celular conectado por Bluetooth.” Essa observação motivou testes separados de recepção na placa e apresentação no aplicativo.
-
-Depois, textos chegaram ao app com Range Test ativo e `VERY_LONG_SLOW`. Também houve envio por TCP com espera que apareceu no celular. Esses resultados não fecham uma causa única para as falhas anteriores. A indicação `#invalid` no display continuou como investigação separada.
-
-O ícone de nuvem coincidiu com o ensaio MQTT-only. Para identificar a rota com mais certeza, usamos também os metadados e o ID do pacote. Veja [os resultados](experimentos/mqtt-e-aplicativo.md).
-
-## Localização
-
-O Heltec V3 usado no projeto não tem GPS integrado. O Meshtastic permite usar posição fornecida pelo celular; é preciso habilitar o compartilhamento no cliente e dar as permissões necessárias. Ainda não validamos esse funcionamento na nossa montagem. Até lá, registre os pontos de teste manualmente. [Configuração de posição](https://meshtastic.org/docs/configuration/radio/position/).
-
-### Fornecer a localização do celular para a mesh
-
-Em **Configurações → Aplicação**, o aplicativo apresenta a opção **Fornecer localização para mesh**. Para usar a posição do celular, ative essa opção, permita o acesso à localização no Android e mantenha o aplicativo conectado à placa. Depois confira a atualização da posição no nó de destino.
-
-![Configuração Fornecer localização para mesh no Android](imagens/Screenshot_20261204_153230_Meshtastic.jpg)
-
-*Opção de compartilhamento da localização do celular. Na captura de 04/12/2026, o controle está desligado. A imagem documenta o caminho da configuração, mas não uma posição compartilhada com sucesso.*
-
-### Posição apresentada na lista de nós
-
-![Posição e telemetria do nl01 na lista de nós](imagens/Photos-1-001/Screenshot_20261202_133326_Meshtastic.jpg)
-
-*O nl01 aparece com distância de 1,8 km e altitude de 16 m MSL. A captura comprova a exibição desses dados, mas não identifica a origem da posição nem valida o GPS do celular no Heltec.*
-
-As fotos do LilyGO e a análise das capturas estão em [evidências dos experimentos de dezembro](experimentos/evidencias-dezembro.md).
+Referências: [conexões no Android](https://meshtastic.org/docs/software/android/user/connections/) e [mensagens e canais](https://meshtastic.org/docs/software/android/user/messages-and-channels/).

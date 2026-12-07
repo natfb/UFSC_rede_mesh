@@ -1,6 +1,6 @@
 # Primeiros passos com Meshtastic
 
-O Meshtastic permite trocar mensagens e dados entre rádios LoRa. Para conversar entre placas dentro do alcance, não precisa de Internet. O celular se conecta a uma placa para enviar mensagens e ver o que ela recebe. MQTT entra quando queremos encaminhar pacotes por uma rede IP.
+O Meshtastic permite trocar mensagens e dados entre rádios LoRa. Para conversar entre placas dentro do alcance, não precisa de Internet. O celular se conecta a uma placa para enviar mensagens e ver o que ela recebe.
 
 ## O que precisa
 
@@ -15,7 +15,7 @@ Comece com as placas próximas, antes de tentar aumentar a distância. [Guia ini
 
 Depois de [gravar o firmware](firmware.md), conecte a primeira placa ao cliente escolhido e confira sua identificação. Configure o nome, a região e o preset. Repita na segunda placa.
 
-Nos registros do projeto foi usada a região `BR_902`. A referência por país do Meshtastic indica esse código para o Brasil; confira também se a placa e a antena correspondem à faixa utilizada. [Regiões por país](https://meshtastic.org/docs/configuration/region-by-country/).
+Nos testes, foi utilizada a região `BR_902`. A referência por país do Meshtastic indica esse código para o Brasil; confira também se a placa e a antena correspondem à faixa utilizada. [Regiões por país](https://meshtastic.org/docs/configuration/region-by-country/).
 
 Para os nós conversarem, confira região, preset e frequência/slot. Nos canais usados para mensagens, confira também nome e chave. Importar a configuração de canal por QR code ou URL ajuda a evitar diferenças entre as placas. [Configuração LoRa](https://meshtastic.org/docs/configuration/radio/lora/) e [canais](https://meshtastic.org/docs/configuration/radio/channels/).
 
@@ -31,7 +31,3 @@ Para testar somente LoRa, deixe MQTT desabilitado durante o ensaio. Placas próx
 ## Papéis dos nós
 
 Use `CLIENT` como ponto de partida. Um nó intermediário não precisa ser `ROUTER` só porque vai retransmitir mensagens. Os papéis de infraestrutura exigem planejamento de posição e cobertura. [Papéis dos dispositivos](https://meshtastic.org/docs/configuration/radio/device/).
-
-## Como saber se os outros nós receberam os dados
-
-Nos testes, separamos quatro acontecimentos: o envio foi solicitado, o broker recebeu uma publicação, a placa de destino recebeu o pacote e o aplicativo mostrou o texto. Registre cada um separadamente. Um contador de envios ou um ACK não comprova que alguém leu a mensagem no celular. Veja os [experimentos](experimentos/README.md).

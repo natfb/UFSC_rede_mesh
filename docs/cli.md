@@ -30,7 +30,9 @@ meshtastic --info
 meshtastic --nodes
 ```
 
-Com mais de uma placa, escolha a porta. No Linux, procure os nomes em `/dev/serial/by-id/`:
+>Atenção! Caso mais de uma placa esteja conectada, é necessario informar a porta. 
+
+No Linux, procure os nomes em `/dev/serial/by-id/`:
 
 ```bash
 ls -l /dev/serial/by-id/
@@ -43,13 +45,15 @@ PORTA="/dev/serial/by-id/SEU_DISPOSITIVO"
 meshtastic --port "$PORTA" --info
 ```
 
-`--info` pode mostrar configurações sensíveis. Revise a saída antes de colocá-la em um relatório.
-
-## Nomes e mensagens
+## Alterar Nomes dos Nós mensagens
 
 ```bash
 meshtastic --port "$PORTA" --set-owner "Meshtastic nh01"
 meshtastic --port "$PORTA" --set-owner-short "nh01"
+```
+
+## Enviar Mensagens
+```bash
 meshtastic --port "$PORTA" --sendtext "LOS Test 1"
 meshtastic --port "$PORTA" --ch-index 1 --sendtext "Teste Alerta 001"
 ```

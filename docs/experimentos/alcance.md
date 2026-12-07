@@ -1,6 +1,6 @@
 # Módulo de teste de distância (Range Test) e suas limitações
 
-O Range Test foi investigado para automatizar os testes de alcance. Nas tarefas iniciais: “testei os protocolos very_long_slow por exemplo, mas não fiz nenhum teste rigoroso”. Os registros ainda não permitem informar uma distância máxima ou comparar quantitativamente antenas e presets.
+O Range Test foi investigado para automatizar os testes de alcance. Foram utilizados presets como `VERY_LONG_SLOW`, mas ainda não foi realizado um ensaio controlado para medir a distância máxima ou comparar quantitativamente antenas e presets.
 
 ## Funcionamento e configuração
 
@@ -52,7 +52,7 @@ Em outra sessão, foram observadas mensagens `seq ...` no aplicativo conectado �
 
 ## Limites da interpretação do resultado
 
-Receber uma sequência mostra que aquele pacote chegou naquela condição. Para avaliar o projeto, adotamos os seguintes cuidados de método:
+Receber uma sequência mostra que aquele pacote chegou naquela condição. Para avaliar o projeto, foram definidos os seguintes cuidados metodológicos:
 
 | Questão | Como tratar no ensaio |
 | --- | --- |
@@ -63,7 +63,7 @@ Receber uma sequência mostra que aquele pacote chegou naquela condição. Para 
 | Comparação de antenas | Manter posição, altura, rádio, preset e alimentação constantes |
 | Mudança de configuração | Conferir por nova leitura e observar os pacotes antes de ir a campo |
 
-Esses cuidados decorrem dos problemas dos nossos testes: um terceiro nó podia retransmitir, alterações por TCP nem sempre persistiam e a distância exibida no cadastro não comprovava um enlace direto. A captura com **1,8 km** apresentada nas [evidências de dezembro](evidencias-dezembro.md) não foi adotada como alcance validado do Range Test.
+Esses cuidados decorrem dos problemas encontrados nos testes: um terceiro nó podia retransmitir, alterações por TCP nem sempre persistiam e a distância exibida no cadastro não comprovava um enlace direto. A captura com **1,8 km** apresentada nas [evidências de dezembro](evidencias-dezembro.md) não foi adotada como alcance validado do Range Test.
 
 Também não se deve confundir o intervalo entre pacotes com latência, nem uma sequência recebida com medição da taxa de entrega. Para calcular essa taxa, é necessário conhecer o total enviado na mesma condição. Os testes disponíveis ainda não fornecem essa série.
 

@@ -2,6 +2,8 @@
 
 MQTT foi usado para levar mensagens ao broker e ligar nós em redes diferentes. Foram testados Mosquitto local e HiveMQ público.
 
+O [diagrama da rede](../README.md#arquitetura-da-rede) mostra os enlaces LoRa entre as placas e o caminho por Wi-Fi até o broker. Para reproduzir o teste em uma rede local, comece pelo Mosquitto.
+
 ## Broker local com Mosquitto
 
 Exemplo para um ensaio em uma LAN de confiança, sem autenticação nem TLS. Não exponha esse listener à Internet.
@@ -56,7 +58,7 @@ meshtastic --port "$PORTA" --set mqtt.tls_enabled false
 meshtastic --port "$PORTA" --set mqtt.enabled true
 ```
 
-O exemplo usa Wi-Fi direto na placa e o listener local acima. No canal já criado para o teste — índice 1, “Alerta”, nos nossos ensaios:
+O exemplo usa Wi-Fi direto na placa e o listener local acima. No canal já criado para o teste — índice 1, “Alerta”, nos ensaios realizados:
 
 ```bash
 meshtastic --port "$PORTA" --ch-index 1 --ch-set uplink_enabled true

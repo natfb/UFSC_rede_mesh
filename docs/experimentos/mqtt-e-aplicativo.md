@@ -41,9 +41,9 @@ TX LoRa foi restaurado. Falta testar o sentido inverso e o controle negativo nes
 
 ## Mensagens no aplicativo
 
-A dúvida inicial era: “já ocorreu de a mensagem ser mostrada no display do Heltec mas não no meu celular conectado por Bluetooth”.
+A investigação começou após uma mensagem aparecer no display do Heltec, mas não no celular conectado por Bluetooth.
 
-O pacote `E5B-APP-RF-002`, ID `1130550056`, foi registrado pela nh01 como `TRANSPORT_LORA`, com RSSI `-23 dBm`. O usuário confirmou o texto no display, mas não no app conectado à placa.
+O pacote `E5B-APP-RF-002`, ID `1130550056`, foi registrado pela nh01 como `TRANSPORT_LORA`, com RSSI `-23 dBm`. O texto foi confirmado no display, mas não apareceu no app conectado à placa.
 
 Nos testes seguintes:
 

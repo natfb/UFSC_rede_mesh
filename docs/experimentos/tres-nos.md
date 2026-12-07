@@ -26,4 +26,4 @@ Com TX LoRa ligado em B e C, `RF-CB-20261104-01` foi recebido em B com `TRANSPOR
 
 TX de B e C foi restaurado e confirmado como ativo ao fim das tentativas. O ensaio não comprovou entrega entre todos os pares nem retransmissão exclusiva por B. O passo seguinte previsto era verificar o Wi-Fi de B e repetir com isolamento de todos os participantes.
 
-Referências para interpretar os parâmetros: [LoRa](https://meshtastic.org/docs/configuration/radio/lora/), [MQTT](https://meshtastic.org/docs/configuration/module/mqtt/) e [papéis dos dispositivos](https://meshtastic.org/docs/configuration/radio/device/). Os acontecimentos descritos são dos registros do projeto.
+Referências para interpretar os parâmetros: [LoRa](https://meshtastic.org/docs/configuration/radio/lora/), [MQTT](https://meshtastic.org/docs/configuration/module/mqtt/) e [papéis dos dispositivos](https://meshtastic.org/docs/configuration/radio/device/).

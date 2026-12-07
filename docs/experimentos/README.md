@@ -1,6 +1,6 @@
 # Experimentos e resultados
 
-Aqui ficam os testes que já foram feitos e o que ainda precisa ser repetido. Os resumos vieram dos registros locais anteriores; não foram feitos novos ensaios nas placas durante esta reorganização.
+Esta seção apresenta os experimentos realizados, os resultados observados e os testes pendentes.
 
 | Experimento | Resultado registrado | O que falta |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ Aqui ficam os testes que já foram feitos e o que ainda precisa ser repetido. Os
 | [HiveMQ e hotspot](mqtt-e-aplicativo.md#broker-público-e-hotspot) | Um pacote entregue do hotspot à LAN, com TX LoRa da origem bloqueado | Sentido inverso e controle negativo no broker público |
 | [Aplicativo e display](mqtt-e-aplicativo.md#mensagens-no-aplicativo) | Recepção LoRa na placa sem texto no app em uma ocorrência; textos posteriores apareceram | Causa das falhas anteriores e `#invalid` |
 | [Range Test e alcance](alcance.md) | Mensagem manual por LoRa; módulo ausente no firmware do T-Beam usado | Teste quantitativo de distância e entrega |
-| [MQ-2 e HTU21D](sensores.md) | Alerta digital MQ-2 recebido; HTU21D com falha; montagem ambiental fotografada com temperatura e pressão | Identificar o módulo ambiental e correlacionar leituras locais e remotas |
+| [MQ-2 e HTU21D](../sensores.md#resultados-dos-testes) | Alerta digital MQ-2 recebido; HTU21D com falha; montagem ambiental fotografada com temperatura e pressão | Identificar o módulo ambiental e correlacionar leituras locais e remotas |
 | [Chaves de mensagens diretas](chaves.md) | Contato do nl01 corrigido no n003 em 02/12/2026 | Mensagens novas nos dois sentidos e ACK |
 
 ## Evidências fotográficas
