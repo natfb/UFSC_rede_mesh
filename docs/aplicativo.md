@@ -29,7 +29,7 @@ Para essa conexão, a placa precisa estar com o Wi-Fi configurado e acessível n
 
 1. Na área de conexão, selecione **Rede**.
 
-   ![Seleção de conexão por rede no aplicativo](imagens/Photos-1-001/Screenshot_20261204_144908_Meshtastic.jpg)
+   <img src="imagens/Photos-1-001/Screenshot_20261204_144908_Meshtastic.jpg" alt="Seleção de conexão por rede no aplicativo" width="320">
 
    *Seleção de conexão por rede, com nh01 e nl01 entre os dispositivos recentes.*
 
@@ -77,13 +77,13 @@ Para testar apenas a comunicação por LoRa, mantenha o MQTT desativado nas plac
 2. Abra a opção de mensagem direta.
 3. Digite o texto e envie.
 
-   ![Conversa direta com nl01](imagens/Photos-1-001/Screenshot_20261202_132615_Meshtastic.jpg)
+   <img src="imagens/Photos-1-001/Screenshot_20261202_132615_Meshtastic.jpg" alt="Conversa direta com nl01" width="320">
 
    *Conversa direta com nl01 e indicação do estado das mensagens.*
 
 4. Consulte o estado da mensagem. Abra seus detalhes para verificar a confirmação de entrega, quando disponível.
 
-   ![Detalhes de entrega e ACK](imagens/Photos-1-001/Screenshot_20261202_132607_Meshtastic.jpg)
+   <img src="imagens/Photos-1-001/Screenshot_20261202_132607_Meshtastic.jpg" alt="Detalhes de entrega e ACK" width="320">
 
    *Detalhes de uma mensagem entregue, com ACK retransmitido por n003.*
 
@@ -98,7 +98,7 @@ O Heltec V3 não possui GPS integrado. Para fornecer a posição do celular à m
 1. Abra **Configurações → Aplicação**.
 2. Localize **Fornecer localização para mesh**.
 
-   ![Configuração Fornecer localização para mesh no Android](imagens/Screenshot_20261204_153230_Meshtastic.jpg)
+   <img src="imagens/Screenshot_20261204_153230_Meshtastic.jpg" alt="Configuração Fornecer localização para mesh no Android" width="320">
 
    *Opção de compartilhamento da localização do celular, mostrada desativada.*
 
@@ -113,7 +113,7 @@ O compartilhamento da posição do celular ainda não foi validado na montagem u
 1. Abra a lista de nós e selecione o nó desejado.
 2. Consulte os dados disponíveis, como posição, altitude e métricas ambientais.
 
-   ![Posição e telemetria do nl01 na lista de nós](imagens/Photos-1-001/Screenshot_20261202_133326_Meshtastic.jpg)
+   <img src="imagens/Photos-1-001/Screenshot_20261202_133326_Meshtastic.jpg" alt="Posição e telemetria do nl01 na lista de nós" width="320">
 
    *Dados do nl01, com distância de 1,8 km e altitude de 16 m MSL.*
 
