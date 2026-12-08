@@ -1,5 +1,7 @@
 # Sensores e telemetria
 
+> **Nota:** a leitura dos sensores compatíveis e o envio dos dados são realizados pelo próprio firmware Meshtastic. Os comandos deste tutorial configuram seus módulos; não é necessário instalar um programa separado nas placas para esses testes.
+
 ## Sensores compatíveis
 
 Escolha o sensor pela grandeza que deseja medir e confira o suporte na versão instalada do firmware. A tabela traz exemplos da [lista do Meshtastic](https://meshtastic.org/docs/configuration/module/telemetry/#currently-supported-sensor-types).

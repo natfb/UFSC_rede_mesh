@@ -8,6 +8,10 @@
 
 O projeto utiliza rádios LoRa com firmware Meshtastic para comunicação e monitoramento. A montagem reúne placas Heltec V3 e LilyGO T-Beam. Pelo celular ou computador, é possível enviar mensagens, consultar a posição dos nós e acompanhar as leituras de um sensor conectado ao T-Beam.
 
+## Motivação
+
+Em locais sem acesso à internet ou à rede celular, a troca de mensagens e o monitoramento de sensores precisam de uma alternativa de comunicação. O projeto explora o uso de LoRa e Meshtastic para transmitir mensagens, leituras ambientais e alertas entre placas, com retransmissão por nós intermediários. Quando há acesso à internet, a integração via MQTT permite conectar nós em redes diferentes.
+
 ## Objetivos
 
 - Testar a troca de mensagens por rádio e o encaminhamento de pacotes entre redes por MQTT.
