@@ -56,9 +56,13 @@ Escolha o sensor pela grandeza que deseja medir e confira o suporte na versão i
 
 ![Leitura de temperatura e pressão no display do LilyGO](imagens/20261125_222205.jpg)
 
-![Vista da montagem com protoboard e antena externa](imagens/20261125_222412.jpg)
+### HTU21D: sensor sem suporte
 
-**HTU21D.** No teste com o endereço `0x40`, a temperatura e a umidade ficaram zeradas e a tensão indicada chegou a `8,2 V`. Uma possível identificação como INA219 ficou sem confirmação. O HTU21D não consta na lista de compatibilidade consultada.
+O HTU21D não tem suporte no módulo de telemetria do Meshtastic consultado. Por isso, conectar o sensor ao barramento I²C não basta para obter leituras de temperatura e umidade: o firmware precisa saber interpretar seus dados.
+
+No teste, a temperatura e a umidade ficaram zeradas e apareceu uma tensão de `8,2 V`. A hipótese é que o firmware tenha confundido o HTU21D com um INA219, sensor de corrente e tensão que também pode usar o endereço `0x40`.
+
+Fonte: [sensores compatíveis com a telemetria do Meshtastic](https://meshtastic.org/docs/configuration/module/telemetry/#currently-supported-sensor-types).
 
 ### MQ-2 no LilyGO T-Beam
 
