@@ -31,7 +31,9 @@ Escolha o sensor pela grandeza que deseja medir e confira o suporte na versão i
 
 1. No Android, abra **Configurações → Telemetria**, habilite a medição ambiental e escolha o intervalo de envio. Para ver as leituras na placa, habilite também a tela ambiental.
 
-   > **Print a adicionar** — medição ambiental e intervalo de envio no aplicativo.
+   <img src="imagens/Screenshot_20261208_104102_Meshtastic.jpg" alt="Configuração de telemetria com medição ambiental e campo de intervalo" width="320">
+
+   *Opções de medição ambiental e intervalo de envio, mostradas sem conexão com o rádio e com a medição desativada.*
 
 2. Pela CLI, a configuração equivalente usa a porta da placa em `$PORTA`. Neste exemplo, o intervalo é de 30 minutos.
 
@@ -44,7 +46,9 @@ Escolha o sensor pela grandeza que deseja medir e confira o suporte na versão i
 
 3. Em outro nó, abra a telemetria da placa com o sensor. Aguarde o próximo envio e compare o horário e os valores com a leitura local. Para testar o enlace LoRa, desative o MQTT durante o ensaio.
 
-   > **Print a adicionar** — leitura recebida, com nome do nó, unidades e horário.
+   <img src="imagens/Screenshot_20261208_104123_Meshtastic.jpg" alt="Métricas ambientais do nl01 com 29 graus Celsius e 1.005 hectopascais" width="320">
+
+   *Leitura exibida para nl01: 29 °C e 1.005 hPa. O horário da medição não aparece na tela.*
 
 ## Resultados dos testes
 

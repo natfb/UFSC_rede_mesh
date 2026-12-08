@@ -66,8 +66,6 @@ Navegador remoto → endereço HTTPS do ngrok → monitor na porta 8766 → nó 
 
 5. Copie o endereço HTTPS mostrado pelo ngrok. Abra esse endereço em outro computador ou no celular usando os dados móveis e informe o usuário e a senha configurados.
 
-   > **Print a adicionar — acesso remoto:** mostrar o painel aberto pelo endereço HTTPS, com o estado do nó conectado e os pacotes recebidos.
-
 O computador precisa continuar ligado, conectado à internet e ao rádio, com o monitor e o ngrok em execução. Pelo endereço remoto ficam disponíveis as mesmas funções do painel local, incluindo envio de mensagens. Para encerrar o acesso, use `Ctrl+C` no terminal do ngrok.
 
 A autenticação utilizada é a ação [Basic Auth do ngrok](https://ngrok.com/docs/gateway/traffic-policy/actions/basic-auth).
