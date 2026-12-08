@@ -77,10 +77,12 @@ No Android, em **Configurações → Detection Sensor**, duas opções controlam
 
 **Resultado.** Com o GPIO 13, pull-up ativo, intervalo mínimo de 60 segundos e envio periódico desativado, cada acionamento gerou a mensagem `Gas/Smoke Alarm detected#`, recebida pelos outros nós do canal. O MQ-2 foi alimentado em 3K3 V com GND comum. A tensão da saída DO precisa ser verificada antes de repetir a ligação ao GPIO de 3,3 V.
 
-<img src="/docs/imagens/Inserir%20um%20pouquinho%20de%20texto.png" alt="alerta no aplicativo" width="320">
+<img src="/docs/imagens/Inserir%20um%20pouquinho%20de%20texto.png" alt="alerta no aplicativo" width="420">
+
+*Mensagem no canal de alerta após a detecção de gás.*
 
 ![esquematico mq-2](/docs/imagens/measure-gas-with-mq-2.png)
-Esquematico da montagem do sensor MQ-2, ligado com DO no pino 13.
+*Esquematico da montagem do sensor MQ-2, ligado com DO no pino 13.*
 
 **Outros sensores sem I²C.** Um contato magnético de porta ou um detector de movimento com saída digital compatível pode usar o mesmo recurso. Basta que a abertura ou o movimento produza um nível alto ou baixo no pino monitorado. Para transmitir um valor numérico, como uma tensão ou uma temperatura, o firmware precisa ter suporte à leitura e à interpretação do sinal daquele sensor. [Documentação do Detection Sensor](https://meshtastic.org/docs/configuration/module/detection-sensor/).
 
