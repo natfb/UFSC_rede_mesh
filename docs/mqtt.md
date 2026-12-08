@@ -45,12 +45,14 @@ Esse teste verifica o broker, ainda sem envolver o Meshtastic. Referência: [ima
 
 ## Configurar as placas
 
+Nos testes, a configuração de Wi-Fi e MQTT das placas foi feita pela [CLI no Ubuntu](cli.md), conforme os comandos abaixo. A mesma configuração também pode ser feita pelo [aplicativo Android](aplicativo.md) ou pelo [cliente web](cliente-web.md), preenchendo os campos equivalentes de rede, MQTT e uplink/downlink do canal.
+
 Conecte cada placa ao Wi-Fi pelo cliente escolhido. Preencha SSID e senha localmente. Para broker no computador, use o IP dele na LAN, e não `localhost`.
 
 Nos exemplos, configure `PORTA` como no [guia da CLI](cli.md). Substitua o IP pelo do seu broker:
 
 ```bash
-meshtastic --port "$PORTA" --set mqtt.address "192.168.3.60"
+meshtastic --port "$PORTA" --set mqtt.address "<IP>"
 meshtastic --port "$PORTA" --set mqtt.root "ufsc-lab-teste"
 meshtastic --port "$PORTA" --set mqtt.proxy_to_client_enabled false
 meshtastic --port "$PORTA" --set mqtt.encryption_enabled true

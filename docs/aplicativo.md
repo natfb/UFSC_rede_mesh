@@ -92,8 +92,6 @@ Para testar apenas a comunicação por LoRa, mantenha o MQTT desativado nas plac
 
 5. Confira o texto no aparelho de destino. A confirmação de entrega não indica que a mensagem foi lida pela pessoa.
 
-Se aparecer `Channel/key mismatch`, consulte o [diagnóstico de chaves de mensagens diretas](experimentos/chaves.md).
-
 ## 7. Compartilhar a localização do celular
 
 O Heltec V3 não possui GPS integrado. Para fornecer a posição do celular à mesh:

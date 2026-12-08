@@ -30,4 +30,25 @@ Para testar somente LoRa, deixe MQTT desabilitado durante o ensaio. Placas próx
 
 ## Papéis dos nós
 
-Use `CLIENT` como ponto de partida. Um nó intermediário não precisa ser `ROUTER` só porque vai retransmitir mensagens. Os papéis de infraestrutura exigem planejamento de posição e cobertura. [Papéis dos dispositivos](https://meshtastic.org/docs/configuration/radio/device/).
+As placas podem permanecer em **`CLIENT`**: esse papel já repassa mensagens de outros nós quando necessário. Portanto, uma placa intermediária também pode usar `CLIENT`, sem mudar para `ROUTER`. A retransmissão depende das regras de encaminhamento, da configuração de retransmissão e dos saltos disponíveis no pacote.
+
+A tabela resume os papéis apresentados na documentação oficial:
+
+| Papel | Função |
+| --- | --- |
+| `CLIENT` | Comunicação geral, com retransmissão quando outro nó ainda não retransmitiu. |
+| `CLIENT_MUTE` | Participa da rede sem encaminhar pacotes alheios. |
+| `CLIENT_HIDDEN` | Reduz anúncios e retransmite apenas tráfego local. |
+| `CLIENT_BASE` | Base pessoal que favorece pacotes de ou para nós favoritos; trata os demais como `CLIENT`. |
+| `TRACKER` | Prioriza posição GPS. |
+| `LOST_AND_FOUND` | Anuncia localização periodicamente para recuperação do dispositivo. |
+| `SENSOR` | Prioriza telemetria. |
+| `TAK` | Comunicação integrada ao ATAK, com menos anúncios rotineiros. |
+| `TAK_TRACKER` | Atualizações automáticas de posição para TAK. |
+| `ROUTER` | Infraestrutura com retransmissão prioritária; aparece na lista de nós. |
+| `ROUTER_LATE` | Infraestrutura que retransmite depois dos demais papéis. |
+| `REPEATER` | Retransmissor sem presença na lista de nós; descontinuado desde o firmware 2.7.11. |
+
+Use `CLIENT` nos testes iniciais. Reserve os papéis de infraestrutura para posições planejadas de cobertura. `ROUTER_CLIENT` foi descontinuado na versão 2.3.15. A disponibilidade dos papéis depende do firmware.
+
+Fonte: [Meshtastic — papéis e comparação dos dispositivos](https://meshtastic.org/docs/configuration/radio/device/#roles).

@@ -30,16 +30,21 @@ As setas horizontais representam os enlaces LoRa entre as placas. Nesse caminho,
 | Meshtastic | Firmware dos rádios, aplicativo Android, cliente web e CLI para configuração e troca de mensagens. |
 | Mosquitto e HiveMQ | Brokers utilizados nos testes de MQTT em rede local e pela internet. |
 
-Os modelos de antena e a identificação de cada nó estão no [inventário de hardware](docs/hardware.md). O [esquema de ligação do T-Beam](docs/sensores.md#esquema-de-ligação-do-t-beam) mostra o sensor e o display na protoboard.
+As placas e os modelos de antena estão no [inventário de hardware](docs/hardware.md). O [esquema de ligação do T-Beam](docs/sensores.md#esquema-de-ligação-do-t-beam) mostra o sensor e o display na protoboard.
 
 ## Configuração das placas
 
-1. Separe duas [placas com antena](docs/hardware.md) e um cabo USB de dados.
-2. Conecte a antena antes de ligar cada placa. Depois, [grave o firmware Meshtastic](docs/firmware.md).
-3. Configure as duas placas com a mesma região, o mesmo preset LoRa e o mesmo canal. Use o [aplicativo Android](docs/aplicativo.md), o [cliente web](docs/cliente-web.md) ou a [CLI no Ubuntu](docs/cli.md).
-4. Com as placas próximas, [envie uma mensagem pelo canal](docs/primeiros-passos.md#enviar-a-primeira-mensagem). Confira se o texto apareceu na outra placa e envie uma resposta.
+1. **Separe o material:** duas [placas com antena](docs/hardware.md) e um cabo USB de dados.
 
-Para reproduzir o teste com um broker, siga a [configuração de Wi-Fi e MQTT](docs/mqtt.md). O [monitor local de nós](docs/monitor.md) permite acompanhar os pacotes pelo computador.
+2. **Prepare as placas:** conecte a antena antes de ligar cada placa. Depois, [grave o firmware Meshtastic](docs/firmware.md).
+
+3. **Configure a comunicação:** use a mesma região, o mesmo preset LoRa e o mesmo canal nas duas placas. Faça a configuração pelo [aplicativo Android](docs/aplicativo.md), pelo [cliente web](docs/cliente-web.md) ou pela [CLI no Ubuntu](docs/cli.md).
+
+4. **Teste a troca de mensagens:** com as placas próximas, [envie uma mensagem pelo canal](docs/primeiros-passos.md#enviar-a-primeira-mensagem). Confira se o texto apareceu na outra placa e envie uma resposta.
+
+5. **Reproduza o teste com um broker, se desejado:** siga a [configuração de Wi-Fi e MQTT](docs/mqtt.md).
+
+6. **Acompanhe os pacotes pelo computador, se desejado:** utilize o [monitor local de nós](docs/monitor.md).
 
 ## Resultados dos testes
 
@@ -48,9 +53,10 @@ Para reproduzir o teste com um broker, siga a [configuração de Wi-Fi e MQTT](d
 | [Comunicação por MQTT](docs/experimentos/mqtt-e-aplicativo.md) | Duas Heltec trocaram mensagens nos dois sentidos com a transmissão LoRa desligada. |
 | [Telemetria no T-Beam](docs/sensores.md#resultados-dos-testes) | O display apresentou 27,0 °C e 1018 hPa. O modelo exato do sensor ambiental ainda precisa ser confirmado. |
 | [Alerta de gás com o MQ-2](docs/sensores.md#mq-2-no-lilygo-t-beam) | Cada acionamento gerou um pacote. Outros nós no mesmo canal receberam o texto do alerta. |
+| [Retransmissão de pacotes](docs/experimentos/retransmissao.md) | n003 aparece como intermediário na rota e na retransmissão do ACK. |
 | [Teste de alcance](docs/experimentos/alcance.md) | Uma mensagem manual chegou por LoRa. A distância máxima permanece em aberto. |
 
-O [índice dos experimentos](docs/experimentos/README.md) reúne os demais ensaios, incluindo o teste com três Heltec e as mensagens diretas. Os testes previstos estão em [pendências](docs/pendencias.md).
+O [índice dos experimentos](docs/experimentos/README.md) reúne os testes de MQTT, retransmissão, alcance e sensores.
 
 ## Estrutura do projeto
 
@@ -69,6 +75,5 @@ docs/
 ├── mqtt.md                Configuração das placas e do broker
 ├── monitor.md             Uso do painel local
 ├── experimentos/          Procedimentos, resultados e limitações dos testes
-├── imagens/               Diagramas, fotos e telas dos tutoriais
-└── pendencias.md          Testes a realizar
+└── imagens/               Diagramas, fotos e telas dos tutoriais
 ```

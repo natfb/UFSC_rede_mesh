@@ -9,21 +9,6 @@
 
 Referências: [Heltec LoRa 32](https://meshtastic.org/docs/hardware/devices/heltec-automation/lora32/) e [T-Beam](https://wiki.lilygo.cc/products/t-beam-series/t-beam/).
 
-## Identificação dos nós
-
-Os nomes mudaram durante os testes. A tabela abaixo usa as leituras mais recentes registradas, de 02/12/2026.
-
-| Nome | ID | Hardware |
-| --- | --- | --- |
-| `n003` | `!faa01a30` | Heltec V3 |
-| `nh01` | `!faa06b3c` | Heltec V3 |
-| `nl01` | `!dadfd334` | T-Beam V1.1 |
-| `nh02` | `!fa6f1568` | Heltec V3, identificado no ensaio de 04/11/2026 como intermediário |
-| `nh03` | A conferir | Rótulo antigo, anotado como verde; conferir correspondência com `n003` |
-| `nl02` | A conferir | T-Beam anotado como sem display |
-
-As marcações antigas também citavam `nh01` vermelho. Não somar `n003` como uma quarta Heltec sem conferir a placa física. Portas como `/dev/ttyUSB0` podem mudar e não identificam um nó sozinhas.
-
 ## Antenas
 
 | Quantidade | Descrição registrada | Referência |
@@ -55,7 +40,7 @@ Confira a revisão no [pinout da LILYGO](https://wiki.lilygo.cc/products/t-beam-
 | HTU21D | I²C | Tentativa com falha; temperatura e umidade zeradas |
 | BME280 | I²C | Previsto na proposta; fotos mostram módulo ambiental com temperatura e pressão no display, mas o modelo exato ainda precisa ser confirmado |
 
-Nos testes com sensores I²C e telemetria, foram exibidos dados ambientais no LilyGO. As fotos de 25/11/2026 mostram o módulo sensor na protoboard e as leituras no display. O componente exato continua sem identificação confirmada; esse resultado não deve ser atribuído automaticamente ao HTU21D ou ao BME280.
+Nos testes com sensores I²C e telemetria, foram exibidos dados ambientais no LilyGO. As fotos mostram o módulo sensor na protoboard e as leituras no display.
 
 Sensores I²C suportados podem ser detectados na inicialização; a emissão dos dados ambientais depende do módulo de telemetria habilitado. Confira a lista correspondente ao firmware. [Telemetria e sensores suportados](https://meshtastic.org/docs/configuration/module/telemetry/).
 
