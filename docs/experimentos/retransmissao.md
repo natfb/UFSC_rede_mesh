@@ -24,11 +24,11 @@ Para a mensagem “do 3 piso ufs 13:23”, o aplicativo não indica confirmaçã
 
 *Figura 3 — Conversa com nl01, incluindo mensagem do terceiro piso.*
 
-![Mensagem direta do terceiro piso no display do LilyGO](../imagens/Photos-1-001%20%281%29/20261203_163142.jpg)
+<img src="../imagens/Photos-1-001%20%281%29/20261203_163142.jpg" alt="Mensagem direta do terceiro piso no display do LilyGO" width="320">
 
 *Figura 4 — Texto “do 3 piso ufs 13:23” apresentado na lista de mensagens diretas do LilyGO.*
 
-![Mensagem no canal Alerta exibida no LilyGO](../imagens/Photos-1-001%20%281%29/20261203_163126.jpg)
+<img src="../imagens/Photos-1-001%20%281%29/20261203_163126.jpg" alt="Mensagem no canal Alerta exibida no LilyGO" width="320">
 
 *Figura 5 — Texto “3 piso ufsc novamente” no canal “Alerta”, no display do LilyGO.*
 
