@@ -33,7 +33,7 @@ O contador “Enviadas” conta solicitações aceitas pela biblioteca. Para sab
 
 ## Acessar o monitor pela internet com ngrok
 
-No teste de 05/11/2026, o ngrok foi usado para abrir o painel à distância, com autenticação por usuário e senha. O nó permaneceu conectado por USB ao computador que executava o monitor. O acesso pelo navegador seguiu este caminho:
+No teste, o ngrok foi usado para abrir o painel à distância, com autenticação por usuário e senha. O nó permaneceu conectado por USB ao computador que executava o monitor. O acesso pelo navegador seguiu este caminho:
 
 ```text
 Navegador remoto → endereço HTTPS do ngrok → monitor na porta 8766 → nó por USB

@@ -107,7 +107,7 @@ O Heltec V3 não possui GPS integrado. Para fornecer a posição do celular à m
 4. Mantenha o aplicativo conectado à placa.
 5. Em outro nó, confira se a posição e o horário da atualização mudaram.
 
-O compartilhamento da posição do celular ainda não foi validado na montagem utilizada. Uma posição antiga na lista de nós não confirma uma atualização recente.
+Confira o horário da posição exibida para distinguir dados antigos de uma atualização recente.
 
 ## 8. Consultar posição e telemetria
 
@@ -124,9 +124,9 @@ O compartilhamento da posição do celular ainda não foi validado na montagem u
 
    *Detalhes do nl01 com temperatura de 29 °C e pressão de 1.005 hPa, sem horário da medição visível.*
 
-   <img src="imagens/Screenshot_20261208_104128_Meshtastic.jpg" alt="Posição do nl01 no mapa com atualização de 25 de novembro" width="320">
+   <img src="imagens/Screenshot_20261208_104128_Meshtastic.jpg" alt="Posição do nl01 no mapa" width="320">
 
-   *Posição do nl01 com atualização de 25 de novembro e distância exibida de 1,7 km; a captura de 08/12 não comprova atualização recente.*
+   *Posição do nl01 com distância exibida de 1,7 km; a imagem apresenta uma posição antiga.*
 
 
 

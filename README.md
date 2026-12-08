@@ -51,10 +51,10 @@ As placas e os modelos de antena estão no [inventário de hardware](docs/hardwa
 | Experimento | Resultado observado |
 | --- | --- |
 | [Comunicação por MQTT](docs/experimentos/mqtt-e-aplicativo.md) | Duas Heltec trocaram mensagens nos dois sentidos com a transmissão LoRa desligada. |
-| [Telemetria no T-Beam](docs/sensores.md#resultados-dos-testes) | O display apresentou 27,0 °C e 1018 hPa. O modelo exato do sensor ambiental ainda precisa ser confirmado. |
+| [Telemetria no T-Beam](docs/sensores.md#resultados-dos-testes) | O display apresentou 27,0 °C e 1018 hPa. |
 | [Alerta de gás com o MQ-2](docs/sensores.md#mq-2-no-lilygo-t-beam) | Cada acionamento gerou um pacote. Outros nós no mesmo canal receberam o texto do alerta. |
 | [Retransmissão de pacotes](docs/experimentos/retransmissao.md) | n003 aparece como intermediário na rota e na retransmissão do ACK. |
-| [Teste de alcance](docs/experimentos/alcance.md) | Uma mensagem manual chegou por LoRa. A distância máxima permanece em aberto. |
+| [Teste de alcance](docs/experimentos/alcance.md) | Uma mensagem manual chegou por LoRa. |
 
 O [índice dos experimentos](docs/experimentos/README.md) reúne os testes de MQTT, retransmissão, alcance e sensores.
 

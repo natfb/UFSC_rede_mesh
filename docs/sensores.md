@@ -52,7 +52,7 @@ Escolha o sensor pela grandeza que deseja medir e confira o suporte na versão i
 
 ## Resultados dos testes
 
-**Sensor ambiental.** Em 25/11/2026, o display do LilyGO mostrou **27,0 °C e 1018 hPa**. A identificação do sensor como BME280 ou BMP280 continua em aberto. O aplicativo também exibiu temperatura e pressão em 02/12, em uma atualização diferente. A precisão das leituras não foi medida.
+**Sensor ambiental.** O display do LilyGO mostrou **27,0 °C e 1018 hPa**. O aplicativo também exibiu temperatura e pressão em uma atualização diferente. A precisão das leituras não foi medida.
 
 ![Leitura de temperatura e pressão no display do LilyGO](imagens/20261125_222205.jpg)
 

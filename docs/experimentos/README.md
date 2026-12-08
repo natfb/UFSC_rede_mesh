@@ -9,7 +9,7 @@ Esta seção apresenta os experimentos realizados, os resultados observados e os
 | [Aplicativo e display](mqtt-e-aplicativo.md#mensagens-no-aplicativo) | Recepção LoRa na placa sem texto no app em uma ocorrência; textos posteriores apareceram | Causa das falhas anteriores e `#invalid` |
 | [Retransmissão de pacotes](retransmissao.md) | n003 identificado na rota entre nh01 e nl01 e na retransmissão do ACK | Medir a taxa de entrega |
 | [Range Test e alcance](alcance.md) | Mensagem manual por LoRa; módulo ausente no firmware do T-Beam usado | Teste quantitativo de distância e entrega |
-| [MQ-2 e HTU21D](../sensores.md#resultados-dos-testes) | Alerta digital MQ-2 recebido; HTU21D com falha; montagem ambiental fotografada com temperatura e pressão | Identificar o módulo ambiental e correlacionar leituras locais e remotas |
+| [MQ-2 e HTU21D](../sensores.md#resultados-dos-testes) | Alerta digital MQ-2 recebido; HTU21D com falha; montagem ambiental fotografada com temperatura e pressão | Comparar leituras locais e remotas |
 
 ## Evidências fotográficas
 
